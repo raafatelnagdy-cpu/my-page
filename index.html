@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title><style>
+body {
+    margin: 0;
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+#terminal {
+    padding: 20px;
+    white-space: pre-line;
+}
+
+.final {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    display: none;
+}
+
+.final h1 {
+    font-size: 40px;
+}
+</style></head>
+<body><div id="terminal"></div><div class="final" id="finalMessage">
+    <h1>😂 Gotcha!</h1>
+    <p>لقد تم سحب جميع بيانات الهاتف الخاص بك😄</p>
+</div><script>
+let text = [
+"جارٍ الاتصال بالخادم...",
+"تحميل البيانات...",
+"اختراق النظام...",
+"الوصول إلى الملفات...",
+"نسخ الصور...",
+"نسخ جهات الاتصال...",
+"جارٍ رفع البيانات..."
+];
+
+let i = 0;
+let terminal = document.getElementById("terminal");
+
+function typeLine() {
+    if (i < text.length) {
+        terminal.innerHTML += text[i] + "\\n";
+        i++;
+        setTimeout(typeLine, 1000);
+    } else {
+        setTimeout(showFinal, 1500);
+    }
+}
+
+function showFinal() {
+    document.getElementById("terminal").style.display = "none";
+    document.getElementById("finalMessage").style.display = "block";
+}
+
+typeLine();
+</script></body>
+</html>
